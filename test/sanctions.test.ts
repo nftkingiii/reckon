@@ -32,9 +32,9 @@ const run = (t: Transport, capUsd = 1) => runAsset(ustb, { ctx: ctxFor(fixture()
 const sanctionsRow = (r: Awaited<ReturnType<typeof run>>) => r.rows.find((x) => x.id === "sanctions")!;
 const circuitOpen = () => new TransportError("paid ask answered 500: upstream call failed: circuit open", 500);
 
-test("SYNTHETIC sanctions: the chain is third-party miners first and 731149 last", () => {
-  assert.deepEqual(SANCTIONS_CHAIN.map((m) => m.id), ["710637", "731002", "84392", "64175", "731149"]);
-  assert.ok(SANCTIONS_CHAIN.every((m) => !["7310060", "7310099"].includes(m.id)), "none of our own miners");
+test("SYNTHETIC sanctions: the chain is third-party miners first and ZK Official Sanctions Match (5256) last", () => {
+  assert.deepEqual(SANCTIONS_CHAIN.map((m) => m.id), ["4860", "5298", "5290", "6219", "5256"]);
+  assert.ok(SANCTIONS_CHAIN.every((m) => !["6186", "7310060", "7310099"].includes(m.id)), "none of our own miners");
 });
 
 test("SYNTHETIC sanctions: a 500 from the first miner moves to the next, which answers, and the failure is kept in the row", async () => {
@@ -114,5 +114,5 @@ test("sanctions with BUY off lists the whole chain and makes no ask", async () =
   const row = r.rows.find((x) => x.id === "sanctions")!;
   assert.equal(row.telegraph!.state, "not-bought");
   assert.equal(row.telegraph!.chain!.length, 5);
-  assert.match(row.summary, /710637 \(Sanctions Name Evidence\), then 731002/);
+  assert.match(row.summary, /4860 \(Sanctions Name Evidence\), then 5298/);
 });

@@ -20,9 +20,9 @@ export interface Miner {
 
 /** Chosen from the live intent listings read on 2026-11-23 (descriptions only; no ask was made). */
 export const MINERS = {
-  supply: { id: "7310060", name: "Plumb On-Chain and CVE Truth", intent: "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL" },
-  filings: { id: "731003", name: "Counterproof SEC Filing Monitor", intent: "REGULATORY_FILING_MONITOR_GENERAL" },
-  sanctions: { id: "710637", name: "Sanctions Name Evidence", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
+  supply: { id: "6186", name: "Plumb On-Chain and CVE Truth", intent: "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL" },
+  filings: { id: "5283", name: "Counterproof SEC Filing Monitor", intent: "REGULATORY_FILING_MONITOR_GENERAL" },
+  sanctions: { id: "4860", name: "Sanctions Name Evidence", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
 } as const satisfies Record<string, Miner>;
 
 /**
@@ -34,10 +34,10 @@ export const MINERS = {
  */
 export const SANCTIONS_CHAIN: Miner[] = [
   MINERS.sanctions,
-  { id: "731002", name: "Counterproof Sanctions Screener", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
-  { id: "84392", name: "Sanctions & Watchlist Screening Miner", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
-  { id: "64175", name: "OathCast Sanctions Screen", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
-  { id: "731149", name: "ZK Official Sanctions Match", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
+  { id: "5298", name: "Counterproof Sanctions Screener", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
+  { id: "5290", name: "Sanctions & Watchlist Screening Miner", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
+  { id: "6219", name: "OathCast Sanctions Screen", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
+  { id: "5256", name: "ZK Official Sanctions Match", intent: "SANCTIONS_SCREENING_MATCH_GENERAL" },
 ];
 
 /** Reads a sanctions answer in any of the shapes these miners use. null means unreadable, which is never treated as clear. */
